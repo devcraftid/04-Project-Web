@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - REFF INK</title>
+  <link rel="stylesheet" href="../src/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans flex h-[100dvh] overflow-hidden">
+
+  <!-- Sidebar -->
+  <div id="admin-sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-20 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
+  <aside id="admin-sidebar" class="w-64 bg-slate-900 text-slate-300 flex flex-col h-full shrink-0 transition-transform duration-300 fixed md:relative z-30 -translate-x-full md:translate-x-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800 shrink-0">
+      <a href="index.html" class="text-xl font-bold text-white flex items-center gap-2">
+        <i class="ph-fill ph-printer text-brand-light-blue"></i>
+        REFF INK Admin
+      </a>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1 custom-scrollbar">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-3 rounded-lg bg-brand-light-blue text-white font-medium">
+        <i class="ph-bold ph-squares-four text-xl"></i> Dashboard
+      </a>
+      
+      <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 mb-2">Layanan & Harga</p>
+      <a href="service.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-receipt text-xl"></i> Data Service Tracking
+      </a>
+      <a href="history.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-clock-counter-clockwise text-xl"></i> Riwayat Service
+      </a>
+      <a href="stok.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-package text-xl"></i> Manajemen Stok
+      </a>
+      <a href="layanan.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-list-dashes text-xl"></i> Kelola Layanan
+      </a>
+      <a href="harga.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-currency-circle-dollar text-xl"></i> Kelola Harga
+      </a>
+      <a href="promo.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-ticket text-xl"></i> Kelola Promo
+      </a>
+      
+      <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 mb-2">Informasi Publik</p>
+      <a href="galeri.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-images text-xl"></i> Kelola Galeri
+      </a>
+      <a href="faq.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-question text-xl"></i> Kelola FAQ
+      </a>
+      <a href="testimoni.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-star text-xl"></i> Kelola Testimoni
+      </a>
+
+      <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 mb-2">Pengaturan</p>
+      <a href="pengaturan.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+        <i class="ph-bold ph-gear text-xl"></i> Pengaturan Web
+      </a>
+    </div>
+    
+    <div class="p-4 border-t border-slate-800 shrink-0">
+      <button id="logout-btn" class="w-full text-left text-sm text-red-400 hover:text-red-300 flex items-center gap-2 transition">
+        <i class="ph-bold ph-sign-out"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+    
+    <!-- Topbar -->
+    <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 shrink-0">
+      <div class="flex items-center gap-3">
+        <button id="admin-mobile-menu-btn" class="md:hidden p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition">
+          <i class="ph-bold ph-list text-2xl"></i>
+        </button>
+        <h2 class="text-xl font-bold text-slate-800">Dashboard</h2>
+      </div>
+      
+      <div class="flex items-center gap-4 relative">
+        <button id="notif-btn" class="relative p-2 text-slate-500 hover:bg-slate-100 rounded-full transition">
+          <i class="ph-bold ph-bell text-xl"></i>
+          <span id="notif-badge" class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white hidden"></span>
+        </button>
+        
+        <!-- Notif Dropdown -->
+        <div id="notif-dropdown" class="absolute top-12 right-0 md:right-4 w-[300px] sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden z-50 animate-fade-in-up" style="animation-duration: 0.2s;">
+          <div class="p-4 border-b border-slate-100 bg-slate-50 font-bold text-slate-800 flex justify-between items-center">
+            <span>Service Menunggu</span>
+            <span id="notif-count" class="bg-red-100 text-red-600 text-xs px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="notif-list" class="max-h-72 overflow-y-auto divide-y divide-slate-100 text-sm">
+            <div class="p-4 text-center text-slate-500">Memuat...</div>
+          </div>
+          <a href="service.html" class="block w-full p-3 text-center text-sm font-bold text-brand-light-blue hover:bg-slate-50 transition border-t border-slate-100">
+            Kelola Semua Service
+          </a>
+        </div>
+        <a href="../index.html" target="_blank" class="hidden md:flex text-sm font-medium text-brand-light-blue hover:underline items-center gap-1">
+          Lihat Website <i class="ph-bold ph-arrow-square-out"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50">
+      
+      <!-- Stats Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-blue-50 text-brand-light-blue flex items-center justify-center">
+            <i class="ph-fill ph-users text-2xl"></i>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Total Pengunjung</p>
+            <h3 class="text-2xl font-bold text-slate-800">0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-green-50 text-green-500 flex items-center justify-center">
+            <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Chat WhatsApp</p>
+            <h3 class="text-2xl font-bold text-slate-800">0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center">
+            <i class="ph-fill ph-wrench text-2xl"></i>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Service Hari Ini</p>
+            <h3 id="stat-service-hari-ini" class="text-2xl font-bold text-slate-800">0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-teal-50 text-teal-500 flex items-center justify-center">
+            <i class="ph-fill ph-check-circle text-2xl"></i>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Printer Selesai</p>
+            <h3 id="stat-printer-selesai" class="text-2xl font-bold text-slate-800">0</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Service List -->
+        <div class="lg:col-span-2 bg-white border border-slate-100 rounded-2xl shadow-sm">
+          <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+            <h3 class="font-bold text-lg text-slate-800">Service Terbaru (Hari Ini)</h3>
+            <a href="service.html" class="text-sm text-brand-light-blue font-medium hover:underline">Lihat Semua</a>
+          </div>
+          <div class="p-0 overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[800px]">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                  <th class="px-6 py-4 font-semibold">Nota / Pelanggan</th>
+                  <th class="px-6 py-4 font-semibold">Printer</th>
+                  <th class="px-6 py-4 font-semibold">Status</th>
+                  <th class="px-6 py-4 font-semibold">Teknisi</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-service-list" class="divide-y divide-slate-100 text-sm">
+                <tr>
+                  <td colspan="4" class="px-6 py-8 text-center text-slate-500">
+                    <div class="animate-pulse flex flex-col items-center">
+                      <div class="h-8 w-8 bg-slate-200 rounded-full mb-2"></div>
+                      <div class="h-4 w-32 bg-slate-200 rounded"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Column / Chart Placeholder -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-2xl shadow-sm text-white flex flex-col justify-between overflow-hidden relative">
+          <!-- decorative circle -->
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-light-blue rounded-full blur-3xl opacity-30"></div>
+          
+          <div class="p-6 relative z-10">
+            <h3 class="font-bold text-lg mb-2">Laporan Pendapatan</h3>
+            <p class="text-slate-400 text-sm mb-6">Total Riwayat Selesai/Diambil</p>
+            <h2 id="stat-pendapatan" class="text-4xl font-bold mb-1">Rp 0</h2>
+            <p class="text-slate-500 text-sm flex items-center gap-1">
+              <i class="ph-bold ph-trend-up text-brand-light-blue"></i> Data Keseluruhan
+            </p>
+          </div>
+          
+          <!-- Empty Chart Area -->
+          <div class="h-32 w-full mt-auto flex items-end px-4 gap-2 relative z-10 opacity-70 border-b border-slate-700 pb-2 justify-center">
+             <p class="text-slate-600 text-xs self-center mb-4">Belum ada data pendapatan</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+    <!-- Setup Scrollbar Style for Admin -->
+  <style>
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #334155;
+      border-radius: 10px;
+    }
+  </style>
+
+  <script type="module">
+    import { supabase } from '../src/supabase.js';
+    import { logoutAdmin } from '../src/auth.js';
+    const logoutBtn = document.getElementById('logout-btn');
+    if(logoutBtn) logoutBtn.addEventListener('click', logoutAdmin);
+    
+    // Notifications Logic
+    async function loadNotifications() {
+      const { data, error } = await supabase
+        .from('service_tracking')
+        .select('*')
+        .eq('status', 'Menunggu')
+        .order('created_at', { ascending: false })
+        .limit(5);
+        
+      const notifBadge = document.getElementById('notif-badge');
+      const notifCount = document.getElementById('notif-count');
+      const notifList = document.getElementById('notif-list');
+      
+      if (error) {
+        notifList.innerHTML = '<div class="p-4 text-center text-red-500">Gagal memuat</div>';
+        return;
+      }
+      
+      if (data && data.length > 0) {
+        notifBadge.classList.remove('hidden');
+        notifCount.textContent = data.length;
+        notifList.innerHTML = '';
+        data.forEach(item => {
+          const div = document.createElement('a');
+          div.href = 'service.html';
+          div.className = 'block p-4 hover:bg-slate-50 transition cursor-pointer';
+          div.innerHTML = `
+            <div class="flex justify-between items-start mb-1">
+              <span class="font-bold text-slate-800">${item.no_nota}</span>
+              <span class="text-xs text-slate-400">${new Date(item.created_at).toLocaleDateString('id-ID')}</span>
+            </div>
+            <div class="text-slate-600 line-clamp-1">${item.nama_pelanggan} - ${item.merek_printer}</div>
+          `;
+          notifList.appendChild(div);
+        });
+      } else {
+        notifBadge.classList.add('hidden');
+        notifCount.textContent = '0';
+        notifList.innerHTML = '<div class="p-6 text-center text-slate-400">Tidak ada service baru</div>';
+      }
+    }
+
+    async function loadDashboardData() {
+      const todayStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+      
+      const { data, error } = await supabase
+        .from('service_tracking')
+        .select('*')
+        .order('created_at', { ascending: false });
+        
+      if (error) {
+        console.error('Failed to load dashboard', error);
+        return;
+      }
+      
+      const allData = data || [];
+      
+      // Calculate Stats
+      const todayServices = allData.filter(d => d.created_at && d.created_at.startsWith(todayStr));
+      const finishedServices = allData.filter(d => d.status === 'selesai' || d.status === 'diambil');
+      
+      let totalPendapatan = 0;
+      finishedServices.forEach(d => {
+        totalPendapatan += parseInt(d.biaya) || 0;
+      });
+      
+      document.getElementById('stat-service-hari-ini').textContent = todayServices.length;
+      document.getElementById('stat-printer-selesai').textContent = finishedServices.length;
+      document.getElementById('stat-pendapatan').textContent = 'Rp ' + totalPendapatan.toLocaleString('id-ID');
+      
+      // Populate Table (Latest 5 items)
+      const listBody = document.getElementById('dashboard-service-list');
+      if (allData.length === 0) {
+        listBody.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-slate-500">Belum ada data service terbaru.</td></tr>';
+      } else {
+        listBody.innerHTML = '';
+        allData.slice(0, 5).forEach(item => {
+          let statusBadge = '';
+          const s = (item.status || '').toLowerCase();
+          if(s === 'menunggu') statusBadge = '<span class="px-2 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold">Menunggu</span>';
+          else if(s === 'dicek') statusBadge = '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-md text-xs font-semibold">Dicek</span>';
+          else if(s === 'diperbaiki') statusBadge = '<span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-md text-xs font-semibold">Diperbaiki</span>';
+          else if(s === 'selesai') statusBadge = '<span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-semibold">Selesai</span>';
+          else if(s === 'diambil') statusBadge = '<span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-md text-xs font-semibold">Diambil</span>';
+          
+          listBody.innerHTML += `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="px-6 py-4">
+                <div class="font-bold text-brand-blue">${item.no_nota}</div>
+                <div class="text-xs text-slate-500">${item.nama_pelanggan || '-'}</div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="font-semibold text-slate-700">${item.tipe_printer || '-'}</div>
+                <div class="text-xs text-slate-500 truncate max-w-[120px]">${item.keluhan || '-'}</div>
+              </td>
+              <td class="px-6 py-4">${statusBadge}</td>
+              <td class="px-6 py-4 text-slate-500">-</td>
+            </tr>
+          `;
+        });
+      }
+    }
+
+    const notifBtn = document.getElementById('notif-btn');
+    const notifDropdown = document.getElementById('notif-dropdown');
+    
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifDropdown.classList.toggle('hidden');
+      if (!notifDropdown.classList.contains('hidden')) {
+        loadNotifications();
+      }
+    });
+    
+    document.addEventListener('click', (e) => {
+      if (!notifDropdown.contains(e.target) && !notifBtn.contains(e.target)) {
+        notifDropdown.classList.add('hidden');
+      }
+    });
+    
+    // Initial fetch for badge and dashboard
+    loadNotifications();
+    loadDashboardData();
+
+    // Realtime Updates
+    supabase.channel('dashboard_updates')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'service_tracking' }, () => {
+        loadNotifications();
+        loadDashboardData();
+      })
+      .subscribe();
+
+  </script>
+</body>
+</html>
