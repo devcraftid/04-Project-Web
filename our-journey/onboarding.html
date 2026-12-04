@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5"><title>Lengkapi Data Diri · Our Journey</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+</head>
+<body class="bg-[#f7f8f5] text-[#263329]">
+  <main class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+    <section class="w-full max-w-2xl bg-white rounded-3xl border border-stone-200 shadow-sm p-5 sm:p-9">
+      <p class="text-xs tracking-[.2em] font-bold text-stone-400">OUR JOURNEY · PENGATURAN AWAL</p>
+      <h1 class="text-3xl font-semibold mt-3">Lengkapi Data Diri</h1>
+      <p class="text-sm text-stone-500 mt-3 leading-relaxed">Sebelum masuk ke beranda, isi nama dan peran terlebih dahulu. Tidak ada data contoh; semua halaman akan menampilkan data yang kamu simpan sendiri.</p>
+      <div id="setup-error" class="hidden rounded-xl bg-rose-50 text-rose-700 p-3 text-sm mt-5"></div>
+      <form id="setup-form" class="mt-7 space-y-5">
+        <label class="block text-sm font-semibold">Nama lengkap
+          <input name="display_name" required minlength="2" maxlength="80" class="oj-input mt-2 w-full" placeholder="Masukkan nama kamu">
+        </label>
+        <label class="block text-sm font-semibold">Peran
+          <select name="role" required class="oj-input mt-2 w-full"><option value="">Pilih peran</option><option value="cowok">Cowok</option><option value="cewek">Cewek</option></select>
+        </label>
+        <div class="border-t border-stone-100 pt-5">
+          <p class="font-semibold">Ruang pasangan</p>
+          <p class="text-sm text-stone-500 mt-1">Akun pertama membuat ruang. Akun kedua bergabung memakai kode undangan sekali pakai dari halaman Data Diri.</p>
+          <div class="grid sm:grid-cols-2 gap-3 mt-4">
+            <label class="border border-stone-200 rounded-2xl p-4 cursor-pointer"><input type="radio" name="workspace_mode" value="create" checked class="accent-[#456b55] mr-2">Buat ruang baru<span class="block text-xs text-stone-500 mt-2">Untuk akun pertama.</span></label>
+            <label class="border border-stone-200 rounded-2xl p-4 cursor-pointer"><input type="radio" name="workspace_mode" value="join" class="accent-[#456b55] mr-2">Gabung ruang pasangan<span class="block text-xs text-stone-500 mt-2">Untuk akun kedua.</span></label>
+          </div>
+          <label id="couple-code-wrap" class="hidden block text-sm font-semibold mt-4">Kode undangan pasangan
+            <input name="invite_token" class="oj-input mt-2 w-full" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel kode undangan dari pasangan">
+          </label>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button id="save-setup" class="oj-btn oj-btn-primary" type="submit">Simpan Data Diri dan Lanjutkan</button>
+          <button id="logout-setup" class="oj-btn oj-btn-secondary" type="button">Keluar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+<script defer src="assets/js/onboarding.js"></script>
+</body></html>
