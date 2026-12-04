@@ -1,0 +1,122 @@
+/* Google Fonts - Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Shadcn UI tokens - updated to Material Design 3 navy blue palette */
+    --background: 225 100% 98%;
+    --foreground: 213 67% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 67% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 67% 12%;
+
+    /* Primary: Navy Blue #002045 */
+    --primary: 213 100% 13%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Amber #875200 */
+    --secondary: 37 100% 26%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 30% 96%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 220 40% 94%;
+    --accent-foreground: 213 67% 12%;
+    --destructive: 354 70% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 30% 88%;
+    --input: 220 30% 88%;
+    --ring: 213 100% 13%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 213 50% 10%;
+    --foreground: 220 40% 98%;
+    --card: 213 50% 13%;
+    --card-foreground: 220 40% 98%;
+    --popover: 213 50% 13%;
+    --popover-foreground: 220 40% 98%;
+    --primary: 213 80% 65%;
+    --primary-foreground: 213 100% 10%;
+    --secondary: 37 90% 55%;
+    --secondary-foreground: 37 100% 10%;
+    --muted: 213 40% 18%;
+    --muted-foreground: 220 20% 65%;
+    --accent: 213 40% 18%;
+    --accent-foreground: 220 40% 98%;
+    --destructive: 354 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 40% 20%;
+    --input: 213 40% 20%;
+    --ring: 213 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Utility classes for MD3 design */
+.section-fade {
+  @apply transition-all duration-700;
+}
+
+/* Scrollbar hide */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Marquee animation */
+.animate-marquee {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  width: fit-content;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 0;
+  }
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #print-section, #print-section * {
+    visibility: visible;
+  }
+  #print-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+  }
+  body, html, [data-radix-popper-content-wrapper], [role="dialog"], .overflow-hidden, .overflow-y-auto, .max-h-\[60vh\], .max-h-\[95vh\] {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    position: static !important;
+    transform: none !important;
+  }
+}
