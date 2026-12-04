@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kampoeng Waringin | Family Gathering — Kawah Putih</title>
+  <meta name="description" content="Portal Resmi Family Gathering Kampoeng Waringin ke Kawah Putih: jadwal rundown, peta rute, absensi QR, dan booking kursi bus 59 seat.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;850&display=swap" rel="stylesheet">
+  
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/base.css?v=2.3">
+  <link rel="stylesheet" href="css/icons.css?v=2.3">
+  <link rel="stylesheet" href="css/public.css?v=2.3">
+  <link rel="stylesheet" href="css/bottom-nav.css?v=2.3">
+</head>
+<body>
+
+  <!-- ======================================================================
+       Public Portal Main Container
+       ====================================================================== -->
+  <section id="publicView">
+    
+    <!-- Desktop Top Navigation Bar -->
+    <header class="landing-nav" role="banner">
+      <a href="index.html" class="landing-brand" aria-label="Beranda Kampoeng Waringin">
+        <div class="brand-icon-box" title="Logo Bus Pariwisata High Decker (HD) Kampoeng Waringin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 100 100" fill="currentColor">
+            <!-- Spion Tanduk (Side Mirrors) -->
+            <path d="M18 24 C11 20 8 28 12 36 C14 40 17 41 18 39 L18 34 C16 34 14 31 15 28 C16 25 18 26 21 27 L21 24 Z" />
+            <path d="M82 24 C89 20 92 28 88 36 C86 40 83 41 82 39 L82 34 C84 34 86 31 85 28 C84 25 82 26 79 27 L79 24 Z" />
+            <!-- Bus Body High Decker -->
+            <path d="M25 14 C25 10 29 8 34 8 L66 8 C71 8 75 10 75 14 L77 74 C77 78 74 80 70 80 L30 80 C26 80 23 78 23 74 Z" />
+            <!-- AC Roof Pod -->
+            <rect x="36" y="5.5" width="28" height="3.5" rx="1.7" fill="currentColor" opacity="0.85" />
+            <!-- Upper Panoramic Windshield HD -->
+            <path d="M28 15.5 C28 14 29.5 12.5 33 12.5 L67 12.5 C70.5 12.5 72 14 72 15.5 L72.5 30 L27.5 30 Z" fill="#ffffff" opacity="0.95" />
+            <!-- Bando Divider with Gold Accent -->
+            <rect x="26" y="31" width="48" height="4.5" rx="1.5" fill="currentColor" />
+            <rect x="38" y="32.5" width="24" height="1.8" rx="0.9" fill="#e9b85b" />
+            <!-- Lower Windshield -->
+            <path d="M27 37 L73 37 L74 55 C74 56.5 73 57.5 71 57.5 L29 57.5 C27 57.5 26 56.5 26 55 Z" fill="#ffffff" opacity="0.95" />
+            <!-- Wipers -->
+            <line x1="37" y1="55" x2="48" y2="46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="57" y1="55" x2="68" y2="46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Eagle Eye Headlights -->
+            <path d="M26 59.5 L33 59.5 L32 65.5 L25 63.5 Z" fill="#e9b85b" />
+            <path d="M74 59.5 L67 59.5 L68 65.5 L75 63.5 Z" fill="#e9b85b" />
+            <circle cx="28.5" cy="62" r="1.4" fill="#ffffff" />
+            <circle cx="71.5" cy="62" r="1.4" fill="#ffffff" />
+            <!-- Grille & Tour Emblem -->
+            <rect x="36" y="60.5" width="28" height="5.5" rx="2" fill="#ffffff" opacity="0.92" />
+            <line x1="40" y1="63.2" x2="60" y2="63.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            <circle cx="50" cy="63.2" r="2.2" fill="#e9b85b" />
+            <!-- Bumper & Foglamps -->
+            <rect x="25.5" y="68.5" width="49" height="8" rx="4" fill="currentColor" />
+            <circle cx="30" cy="72.5" r="1.8" fill="#ffffff" />
+            <circle cx="70" cy="72.5" r="1.8" fill="#ffffff" />
+            <rect x="42" y="70.5" width="16" height="4" rx="1.2" fill="#142944" />
+            <!-- Wheels -->
+            <rect x="24" y="80" width="7" height="5" rx="1.5" fill="#1e293b" />
+            <rect x="69" y="80" width="7" height="5" rx="1.5" fill="#1e293b" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <b>Kampoeng Waringin</b>
+          <small>Family Gathering · Kawah Putih</small>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="public-nav" aria-label="Navigasi Utama">
+        <button type="button" class="public-nav-btn active" data-public-page="home">Beranda</button>
+        <button type="button" class="public-nav-btn" data-public-page="booking">Pilih Kursi Bus</button>
+        <button type="button" class="public-nav-btn" data-public-page="find">Denah & Cari</button>
+        <button type="button" class="public-nav-btn" data-public-page="attendance">Absensi QR</button>
+        <button type="button" class="public-nav-btn" data-public-page="rundown">Rundown</button>
+        <button type="button" class="public-nav-btn" data-public-page="info">Panduan</button>
+        <button type="button" class="public-nav-btn" data-public-page="community">Galeri Foto</button>
+      </nav>
+
+      <!-- Header Action Buttons -->
+      <div class="header-action-group" style="display:flex; align-items:center; gap:8px; flex-shrink:0">
+        <button type="button" class="btn ghost header-cs-btn" id="headerCsBtn" title="Hubungi Admin Panitia via WhatsApp" aria-label="Hubungi Admin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="header-btn-icon" style="width:18px; height:18px; min-width:18px; min-height:18px; flex-shrink:0; display:inline-block">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            <path d="M12 19h4a2 2 0 0 0 2-2v-1"/>
+          </svg>
+          <span>Hubungi Admin</span>
+        </button>
+
+        <!-- Admin Portal Link Button -->
+        <a href="admin.html" class="public-admin-btn" id="publicAdminLink" aria-label="Buka Profil Admin" title="Profil Admin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="header-btn-icon" style="width:18px; height:18px; min-width:18px; min-height:18px; flex-shrink:0; display:inline-block">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Profil</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         PAGE 1: HOME (Beranda)
+         ====================================================================== -->
+    <div class="public-view-section" id="publicPage-home">
+      
+      <!-- Hero Section (Travezia Travel Booking Style) -->
+      <section class="landing-hero" aria-labelledby="heroTitle">
+        <div class="landing-overlay"></div>
+        <div class="landing-content">
+          <span class="landing-eyebrow">
+            <span class="pulse-dot"></span>
+            FAMILY GATHERING · WISATA ALAM
+          </span>
+          <h1 id="heroTitle">Nikmati Keindahan Alam<br><em>Danau Kawah Putih.</em></h1>
+          <p class="landing-subtitle">Satu Hari Penuh Kebersamaan & Petualangan Indah</p>
+          <p class="landing-copy">
+            Menikmati panorama kawah belerang vulkanik eksotis dan sejuknya udara pegunungan bersama keluarga besar Kampoeng Waringin. Perjalanan nyaman dengan bus pariwisata 59 seat.
+          </p>
+
+          <!-- Dynamic Metadata Badges -->
+          <div class="landing-meta">
+            <span class="landing-meta-badge" id="landingDateBadge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              <span id="landingDateText">1 November 2026</span>
+            </span>
+            <span class="landing-meta-badge" id="landingDestBadge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="landingDestText">Kawah Putih, Bandung</span>
+            </span>
+            <span class="landing-meta-badge" id="landingGatherBadge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="landingGatherText">Berangkat 06.00 WIB</span>
+            </span>
+          </div>
+
+          <!-- Hero Actions -->
+          <div class="landing-actions">
+            <button class="btn landing-primary" type="button" onclick="showPublicPage('booking')">
+              <span>Pilih Kursi Bus</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button class="btn landing-secondary" type="button" onclick="showPublicPage('rundown')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>Lihat Jadwal Rundown</span>
+            </button>
+          </div>
+
+          <div class="landing-footnote">
+            <span class="pulse-dot"></span>
+            Kapasitas bus 59 seat. Pastikan pembayaran sudah lunas untuk memilih kursi.
+          </div>
+        </div>
+
+        <!-- Floating Destination Review Card (Maldives Style) -->
+        <div class="landing-photo-caption" onclick="showPublicPage('info')">
+          <img src="img/highlight-dest.jpg" alt="Kawah Putih" class="caption-thumb">
+          <div class="caption-info">
+            <div class="caption-title">
+              <span id="landingCaptionDestination">Kawah Putih</span>
+              <span class="caption-verified" title="Destinasi Terverifikasi">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </span>
+            </div>
+            <div class="caption-rating">⭐⭐⭐⭐⭐ 4.9 (59 Seat Bus)</div>
+            <div class="caption-price">Destinasi Utama · Bandung</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Floating Travel Search & Booking Widget (Travezia Style) -->
+      <section class="travel-widget-card" aria-label="Widget Reservasi Cepat">
+        <div class="travel-widget-tabs">
+          <button type="button" class="travel-tab-btn active" onclick="showPublicPage('booking')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            <span>Booking Kursi Bus</span>
+          </button>
+          <button type="button" class="travel-tab-btn" onclick="showPublicPage('find')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Cari Peserta</span>
+          </button>
+          <button type="button" class="travel-tab-btn" onclick="showPublicPage('attendance')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            <span>Absensi QR</span>
+          </button>
+          <button type="button" class="travel-tab-btn" onclick="showPublicPage('rundown')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>Jadwal Rundown</span>
+          </button>
+          <button type="button" class="travel-tab-btn" onclick="showPublicPage('payment-extra')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 15h2"/><path d="M12 15h4"/></svg>
+            <span>Bayar & Tukar</span>
+          </button>
+        </div>
+
+        <div class="travel-widget-strip">
+          <div class="travel-strip-item">
+            <small>Keberangkatan</small>
+            <b id="travelStripFrom">Balai Warga KP Waringin</b>
+            <span>Titik Kumpul Registrasi</span>
+          </div>
+
+          <div class="travel-strip-divider">➔</div>
+
+          <div class="travel-strip-item">
+            <small>Destinasi Tujuan</small>
+            <b id="travelStripTo">Kawah Putih, Bandung</b>
+            <span>Wisata Alam Eksotis</span>
+          </div>
+
+          <div class="travel-strip-item">
+            <small>Tanggal</small>
+            <b id="travelStripDate">1 November 2026</b>
+            <span>Minggu Pagi</span>
+          </div>
+
+          <div class="travel-strip-item">
+            <small>Waktu & Armada</small>
+            <b id="travelStripTime">06:00 WIB</b>
+            <span>Bus HD 59 Seat</span>
+          </div>
+
+          <div class="travel-strip-action">
+            <button type="button" class="btn primary travel-strip-btn" onclick="showPublicPage('booking')">
+              <span>Pilih Kursi Bus</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trust Badges Bar (Matching Travezia 4 trust items — HD SVG Icons) -->
+        <div class="travel-trust-bar">
+          <div class="trust-item">
+            <span class="trust-icon-box trust-shield">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <b>Bus Pariwisata Nyaman</b>
+              <small>AC Dingin, Reclining Seat 2-3 & Karaoke</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon-box trust-headset">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </span>
+            <div>
+              <b>Hubungi Admin 24 Jam</b>
+              <small>Siap dampingi seluruh rombongan</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon-box trust-qr">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/></svg>
+            </span>
+            <div>
+              <b>Absensi QR & Tiket Digital</b>
+              <small>Cepat & praktis tanpa antre</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon-box trust-lock">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+            </span>
+            <div>
+              <b>Reservasi Transparan</b>
+              <small>Status lunas & bebas pilih posisi duduk</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Destinations / Highlights Section (Travezia 4-Card Grid) -->
+      <section class="popular-destinations-section" aria-labelledby="popularHeading">
+        <div class="popular-section-header">
+          <div>
+            <h2 id="popularHeading">Popular Highlights</h2>
+            <p>Destinasi utama dan fasilitas unggulan Family Gathering Kampoeng Waringin</p>
+          </div>
+          <button type="button" class="popular-view-all-btn" onclick="showPublicPage('info')">
+            <span>Lihat Informasi Lengkap</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="popular-destinations-grid" id="popularDestinationsGrid">
+          <!-- Card 1 -->
+          <article class="popular-card" onclick="showPublicPage('info')">
+            <div class="popular-card-image">
+              <img src="img/highlight-dest.jpg" alt="Kawah Putih, Bandung">
+              <span class="popular-badge badge-top">Top Rated</span>
+              <div class="popular-card-gradient"></div>
+              <div class="popular-card-overlay">
+                <h3>Kawah Putih, Bandung</h3>
+                <p>Wisata Alam · Kawah Vulkanik</p>
+                <div class="popular-card-meta">
+                  <b>Danau Belerang Eksotis</b>
+                  <span>Bandung, Jawa Barat</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="popular-card" onclick="showPublicPage('booking')">
+            <div class="popular-card-image">
+              <img src="img/highlight-bus.jpg" alt="Bus Pariwisata HD 59 Seat">
+              <span class="popular-badge badge-popular">Fasilitas Utama</span>
+              <div class="popular-card-gradient"></div>
+              <div class="popular-card-overlay">
+                <h3>Bus Pariwisata HD 59 Seat</h3>
+                <p>Armada Sewa Khusus · AC Dingin</p>
+                <div class="popular-card-meta">
+                  <b>Konfigurasi 2–3 Kursi</b>
+                  <span>Pilih Kursi ↗</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Destination Map Section -->
+      <section class="destination-map-section" aria-labelledby="destinationHeading">
+        <div class="destination-map-heading">
+          <div>
+            <span class="destination-kicker">LOKASI & PANDUAN RUTE</span>
+            <h2 id="destinationHeading">Menuju Kawah Putih</h2>
+            <p>Periksa rute perjalanan rombongan dan perkiraan waktu tempuh</p>
+          </div>
+          <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Kawah+Putih+Jawa+Barat" target="_blank" rel="noopener">
+            <span>Buka di Google Maps</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </a>
+        </div>
+        <div class="destination-map-frame">
+          <iframe title="Peta Lokasi Kawah Putih" src="https://www.google.com/maps?q=Kawah%20Putih%2C%20Jawa%20Barat&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="destination-map-note">Pastikan membawa jaket hangat, masker untuk uap belerang, dan alas kaki yang nyaman.</p>
+      </section>
+
+      <!-- Feature Photo Cards Section -->
+      <section class="landing-section">
+        <div class="landing-section-heading">
+          <div>
+            <span class="section-kicker">LAYANAN PESERTA</span>
+            <h2>Akses Semua Kebutuhan Acara</h2>
+            <p>Kemudahan informasi dan registrasi mandiri untuk seluruh rombongan</p>
+          </div>
+        </div>
+
+        <div class="landing-feature-grid">
+          <!-- Card 1 -->
+          <article class="feature-photo-card">
+            <div class="feature-photo-wrap">
+              <span class="feature-number">FITUR 01</span>
+              <img src="img/feature-booking.jpg" alt="Booking Kursi Bus">
+            </div>
+            <div class="feature-body">
+              <h3>Denah & Booking Kursi</h3>
+              <p>Lihat denah kursi bus 59 seat secara interaktif. Pilih nomor kursi favorit Anda bersama keluarga setelah pembayaran terverifikasi.</p>
+              <button class="btn primary" type="button" onclick="showPublicPage('booking')">Pilih Kursi Sekarang ↗</button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature-photo-card">
+            <div class="feature-photo-wrap">
+              <span class="feature-number">FITUR 02</span>
+              <img src="img/feature-attendance.jpg" alt="Absensi QR">
+            </div>
+            <div class="feature-body">
+              <h3>Absensi QR Digital</h3>
+              <p>Pencatatan kehadiran cepat dan praktis saat di titik kumpul dan checkpoint kegiatan tanpa perlu antre panjang.</p>
+              <button class="btn primary" type="button" onclick="showPublicPage('attendance')">Kirim Absensi Kehadiran ↗</button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature-photo-card">
+            <div class="feature-photo-wrap">
+              <span class="feature-number">FITUR 03</span>
+              <img src="img/feature-info.jpg" alt="Rundown & Jadwal">
+            </div>
+            <div class="feature-body">
+              <h3>Jadwal Rundown & Panduan</h3>
+              <p>Pantau susunan acara dari jam kumpul, perjalanan bus, eksplorasi kawah, makan siang bersama, hingga perjalanan kembali pulang.</p>
+              <button class="btn primary" type="button" onclick="showPublicPage('rundown')">Lihat Susunan Acara ↗</button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="feature-photo-card">
+            <div class="feature-photo-wrap">
+              <span class="feature-number">FITUR 04</span>
+              <img src="img/highlight-bus.jpg" alt="Pembayaran & Tukar Kursi">
+            </div>
+            <div class="feature-body">
+              <h3>Pembayaran & Tukar Kursi</h3>
+              <p>Konfirmasi bukti transfer pembayaran donasi rombongan ke bendahara atau ajukan pertukaran nomor kursi bus bersama keluarga.</p>
+              <button class="btn primary" type="button" onclick="showPublicPage('payment-extra')">Bayar & Tukar Kursi ↗</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Call To Action -->
+      <section class="landing-bottom-cta">
+        <div>
+          <span class="section-kicker">SIAP BERANGKAT?</span>
+          <h2>Segera Amankan Kursi Bus Anda</h2>
+          <p>Kapasitas bus terbatas 59 kursi rombongan. Pastikan Anda sudah terdaftar dan memilih nomor kursi.</p>
+        </div>
+        <button type="button" class="btn landing-primary" onclick="showPublicPage('booking')">
+          <span>Booking Kursi Sekarang</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 2: CARI PESERTA & DENAH KURSI
+         ====================================================================== -->
+    <div class="public-view-section hidden" id="publicPage-find">
+      <div class="public-back-row">
+        <button type="button" class="btn ghost" data-public-back>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
+      <div class="twocol">
+        <!-- Search Card -->
+        <div class="card">
+          <div class="cardhead">
+            <div>
+              <h2>Cari Nama Peserta</h2>
+              <p>Masukkan nama atau nomor kursi untuk mencari posisi duduk</p>
+            </div>
+          </div>
+          <div class="cardbody">
+            <div class="field">
+              <label for="publicSearch">Ketik nama peserta atau nomor kursi</label>
+              <input id="publicSearch" class="input" placeholder="Contoh: Budi atau 12…" autocomplete="off">
+            </div>
+            <button class="btn primary" id="publicSearchBtn" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Cari Sekarang</span>
+            </button>
+            <button class="btn ghost" id="copyAllSeatsWaBtn" type="button" style="margin-top:10px; font-size:12px; padding:8px 12px; gap:6px; width:100%; justify-content:center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>💬 Salin Semua Kursi Terisi ke WA</span>
+            </button>
+            <div id="publicSearchResults" style="margin-top:16px"></div>
+          </div>
+        </div>
+
+        <!-- Seating Map Card -->
+        <div class="card">
+          <div class="cardhead">
+            <div>
+              <h2>Denah Kursi Bus (59 Seat)</h2>
+              <p>Klik salah satu nomor kursi untuk melihat statusnya</p>
+            </div>
+            <span class="connection-ok" id="pubTaken">0/59</span>
+          </div>
+          <div class="cardbody">
+            <div class="seatlayout">
+              <div class="seatmap">
+                <div class="bushead">
+                  <span class="crew">Crew</span>
+                  <span class="steering" title="Kemudi Bus">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="10"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="10.59" y2="10.59"/><line x1="13.41" y1="13.41" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="13.41" y2="10.59"/><line x1="10.59" y1="13.41" x2="4.93" y2="19.07"/></svg>
+                  </span>
+                  <span class="driver">Driver</span>
+                </div>
+                <div class="seatrows" id="publicFindSeats"></div>
+                <div class="rear" id="publicFindRear"></div>
+              </div>
+
+              <div>
+                <div class="infobox">
+                  <b>Keterangan Status Kursi:</b>
+                  <div class="legend-pills">
+                    <span class="legend-pill pill-taken"><i class="dot" style="background:#10b981"></i> Terisi</span>
+                    <span class="legend-pill pill-free"><i class="dot" style="background:#ef4444"></i> Kosong</span>
+                    <span class="legend-pill pill-hit"><i class="dot" style="background:#f59e0b"></i> Hasil Cari</span>
+                    <span class="legend-pill pill-selected"><i class="dot" style="background:#2563eb"></i> Dipilih</span>
+                  </div>
+                </div>
+                <div class="infobox">
+                  <b>Detail Kursi:</b>
+                  <div id="publicSeatInfo" style="margin-top:6px; font-size:12px; color:#475569">
+                    Pilih salah satu kursi pada denah untuk melihat informasi detail.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 3: BOOKING KURSI BUS
+         ====================================================================== -->
+    <div class="public-view-section hidden" id="publicPage-booking">
+      <div class="public-back-row">
+        <button type="button" class="btn ghost" data-public-back>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
+      <div class="card" style="max-width:850px; margin:0 auto">
+        <div class="cardhead">
+          <div>
+            <h2>Booking Kursi Bus 59 Seat</h2>
+            <p>Pilih nomor kursi bus yang masih tersedia untuk perjalanan gathering</p>
+          </div>
+        </div>
+        <div class="cardbody">
+          <!-- Visual Booking Stepper -->
+          <div class="booking-stepper">
+            <div class="booking-step active">
+              <span class="booking-step-num">1</span>
+              <span>Cek Pembayaran</span>
+            </div>
+            <div class="booking-step-divider"></div>
+            <div class="booking-step">
+              <span class="booking-step-num">2</span>
+              <span>Pilih Kursi Bus</span>
+            </div>
+            <div class="booking-step-divider"></div>
+            <div class="booking-step">
+              <span class="booking-step-num">3</span>
+              <span>Konfirmasi Tiket</span>
+            </div>
+          </div>
+
+          <div class="infobox" style="margin-bottom:16px">
+            <b>Ketentuan Reservasi Kursi:</b>
+            <p class="status" style="margin:4px 0 0">
+              1. Pilihan nomor kursi akan terbuka secara otomatis setelah nama Anda terdaftar dan status pembayaran dinyatakan <strong>LUNAS</strong>.<br>
+              2. Satu peserta hanya berhak atas satu nomor kursi.<br>
+              3. Jika nama belum diverifikasi, silakan hubungi bendahara panitia atau unggah bukti transfer di menu Bayar & Tukar.
+            </p>
+          </div>
+
+          <form id="publicBookingForm">
+            <div class="field">
+              <label for="publicBookingName">Nama Lengkap Peserta *</label>
+              <input id="publicBookingName" class="input" required minlength="2" maxlength="100" placeholder="Ketik nama sesuai pendaftaran rombongan…" autocomplete="name">
+            </div>
+
+            <p id="publicBookingPaymentStatus" class="status" role="status" style="margin-bottom:14px; font-size:12px">
+              Ketik nama peserta di atas untuk memeriksa status pembayaran…
+            </p>
+
+            <div class="formgrid">
+              <div class="field">
+                <label for="publicBookingSeat">Pilih Nomor Kursi Bus (1–59) *</label>
+                <select id="publicBookingSeat" class="input" required disabled>
+                  <option value="">Pilih kursi tersedia…</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="publicBookingPhone">Nomor WhatsApp (Opsional)</label>
+                <input id="publicBookingPhone" class="input" type="tel" maxlength="30" placeholder="08xxxxxxxxxx" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="actions" style="margin-top:16px">
+              <button class="btn primary" type="submit" id="publicBookingSubmit">
+                <span>Konfirmasi Booking Kursi</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+
+            <p id="publicBookingMsg" class="status" role="status" style="margin-top:12px; font-size:12px"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 4: ABSENSI QR PESERTA
+         ====================================================================== -->
+    <div class="public-view-section hidden" id="publicPage-attendance">
+      <div class="public-back-row">
+        <button type="button" class="btn ghost" data-public-back>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
+      <div class="card" style="max-width:850px; margin:0 auto">
+        <div class="cardhead">
+          <div>
+            <h2>Absensi Kehadiran Peserta</h2>
+            <p>Catat kehadiran mandiri atau saat di titik kumpul bus rombongan</p>
+          </div>
+        </div>
+        <div class="cardbody">
+          <div class="infobox" style="margin-bottom:16px">
+            <div style="display:flex; align-items:center; gap:8px">
+              <span class="pulse-dot"></span>
+              <b id="publicAttendanceSessionTitle">Memeriksa Status Sesi Absensi…</b>
+            </div>
+            <p class="status" id="publicAttendanceSessionStatus" style="margin:6px 0 0">
+              Menghubungkan ke sistem absensi panitia…
+            </p>
+          </div>
+
+          <form id="publicAttendForm">
+            <div class="formgrid">
+              <div class="field">
+                <label for="manualAttendName">Nama Lengkap Peserta *</label>
+                <input id="manualAttendName" class="input" required minlength="2" maxlength="100" placeholder="Nama sesuai booking kursi" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="manualAttendSeat">Nomor Kursi Bus *</label>
+                <input id="manualAttendSeat" class="input" type="number" min="1" max="59" required placeholder="Contoh: 15" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="manualAttendPhone">Nomor WhatsApp (Opsional)</label>
+              <input id="manualAttendPhone" class="input" type="tel" maxlength="30" placeholder="08xxxxxxxxxx" autocomplete="tel">
+            </div>
+
+            <div class="actions" style="margin-top:14px">
+              <button class="btn primary" id="manualAttend" type="submit">
+                <span>Kirim Absensi Kehadiran</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              </button>
+            </div>
+
+            <p id="qrMsg" class="status" role="status" style="margin-top:12px; font-size:12px">
+              Isi nama dan nomor kursi yang sesuai dengan reservasi Anda.
+            </p>
+          </form>
+
+          <!-- Attendance History List -->
+          <div style="margin-top:28px">
+            <div class="cardhead" style="padding:0 0 12px; border-bottom:1px solid #edf2f7">
+              <div>
+                <h3>Riwayat Kehadiran Peserta</h3>
+                <p id="publicAttendanceCount" class="status">Memuat data absensi…</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                <button type="button" class="btn primary" id="copyAttendanceListWaBtn" style="font-size:12px; padding:7px 12px; gap:6px; display:inline-flex; align-items:center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span>💬 Salin Rekap Hadir ke WA</span>
+                </button>
+                <select id="publicAttendanceSessionFilter" class="input" style="max-width:180px" aria-label="Filter Sesi Absensi">
+                  <option value="all">Semua Sesi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tablewrap" style="margin-top:10px">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Sesi Acara</th>
+                    <th>Nama Peserta</th>
+                    <th>Nomor Kursi</th>
+                    <th>Waktu Absen</th>
+                  </tr>
+                </thead>
+                <tbody id="publicAttendanceRows">
+                  <tr><td colspan="5" class="empty">Memuat riwayat absensi…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 5: RUNDOWN ACARA
+         ====================================================================== -->
+    <div class="public-view-section hidden" id="publicPage-rundown">
+      <div class="public-back-row">
+        <button type="button" class="btn ghost" data-public-back>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
+      <div class="card" style="max-width:900px; margin:0 auto">
+        <div class="cardhead">
+          <div>
+            <span class="section-kicker">SUSUNAN JADWAL KEGIATAN</span>
+            <h2>Rundown Family Gathering</h2>
+            <p id="publicRundownMeta">1 November 2026 · Kawah Putih, Bandung, Jawa Barat</p>
+          </div>
+          <button type="button" class="btn primary" id="copyPublicRundownBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Salin untuk WhatsApp</span>
+          </button>
+        </div>
+        <div class="cardbody">
+          <div class="infobox" style="margin-bottom:16px">
+            <b>Catatan Jadwal:</b>
+            <p class="status" style="margin:4px 0 0">
+              Waktu kegiatan di bawah dapat disesuaikan dengan kondisi lalu lintas dan cuaca di lapangan. Mohon seluruh peserta selalu mematuhi instruksi ketua rombongan dan panitia.
+            </p>
+          </div>
+
+          <div class="tablewrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="col-waktu">Waktu</th>
+                  <th class="col-kegiatan">Nama Kegiatan</th>
+                  <th class="col-lokasi">Keterangan & Lokasi</th>
+                </tr>
+              </thead>
+              <tbody id="publicRundownRows">
+                <tr><td colspan="3" class="empty">Memuat rundown acara…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 6: PEMBAYARAN & TUKAR KURSI
+         ====================================================================== -->
+    <div class="public-view-section hidden" id="publicPage-payment-extra">
+      <div class="public-back-row">
+        <button type="button" class="btn ghost" data-public-back>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
+      <div class="card" style="max-width:850px; margin:0 auto">
+        <div class="cardhead">
+          <div>
+            <h2>Pembayaran & Pengajuan Tukar Kursi</h2>
+            <p>Konfirmasi bukti transfer donasi/biaya perjalanan dan request tukar nomor duduk</p>
+          </div>
+        </div>
+        <div class="cardbody">
+          <!-- Proof of payment form -->
+          <form id="publicProofForm" style="margin-bottom:28px">
+            <h3 style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:12px; display:flex; align-items:center; gap:8px">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+              <span>Unggah Bukti Transfer</span>
+            </h3>
+            <div class="formgrid">
+              <div class="field">
+                <label for="proofName">Nama Peserta Sesuai Transfer *</label>
+                <input id="proofName" class="input" required placeholder="Contoh: Budi Santoso">
+              </div>
+              <div class="field">
+                <label for="proofAmount">Nominal Transfer (Rp) *</label>
+                <input id="proofAmount" class="input" type="number" min="1" required placeholder="Contoh: 150000">
+              </div>
+            </div>
+            <div class="field">
+              <label for="proofFile">Pilih Foto / Struk Transfer (Maks. 8MB) *</label>
+              <input id="proofFile" class="input" type="file" accept="image/*" required>
+            </div>
+            <button class="btn primary" type="submit">
+              <span>Kirim Bukti Pembayaran</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </button>
+            <p id="proofPublicMsg" class="status" style="margin-top:10px"></p>
+          </form>
+
+          <hr style="border:0; border-top:1px solid #eef3f8; margin:24px 0">
+
+          <!-- Seat swap request form -->
+          <form id="publicSwapForm">
+            <h3 style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:12px; display:flex; align-items:center; gap:8px">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+              <span>Permintaan Tukar Nomor Kursi</span>
+            </h3>
+
+            <div class="swap-visual-box">
+              <div class="swap-seat-node">
+                <small>Kursi Anda</small>
+                <b id="swapPreviewFrom">#--</b>
+              </div>
+              <div class="swap-arrow-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+              </div>
+              <div class="swap-seat-node">
+                <small>Kursi Tujuan</small>
+                <b id="swapPreviewTo">#--</b>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="swapRequester">Nama Anda (Pemilik Kursi Asal) *</label>
+              <input id="swapRequester" class="input" required placeholder="Nama lengkap Anda">
+            </div>
+            <div class="formgrid">
+              <div class="field">
+                <label for="swapFrom">Nomor Kursi Anda Saat Ini *</label>
+                <input id="swapFrom" class="input" type="number" min="1" max="59" required placeholder="Contoh: 14" oninput="if ($('swapPreviewFrom')) $('swapPreviewFrom').textContent = '#' + (this.value || '--')">
+              </div>
+              <div class="field">
+                <label for="swapTo">Nomor Kursi Tujuan (Ingin Ditukar) *</label>
+                <input id="swapTo" class="input" type="number" min="1" max="59" required placeholder="Contoh: 20" oninput="if ($('swapPreviewTo')) $('swapPreviewTo').textContent = '#' + (this.value || '--')">
+              </div>
+            </div>
+            <div class="field">
+              <label for="swapReason">Alasan Tukar Kursi (Opsional)</label>
+              <input id="swapReason" class="input" placeholder="Contoh: Ingin duduk dekat keluarga">
+            </div>
+            <button class="btn primary" type="submit">
+              <span>Kirim Permintaan Tukar</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <p id="swapPublicMsg" class="status" style="margin-top:10px"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 7: INFORMASI & LOKASI
+         ====================================================================== -->
+    <div class="public-view-section hidden" id="publicPage-info">
+      <div class="public-back-row">
+        <button type="button" class="btn ghost" data-public-back>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
+      <div class="card" style="max-width:900px; margin:0 auto">
+        <div class="cardhead">
+          <div>
+            <h2 id="publicInfoTitle">Informasi Family Gathering Kampoeng Waringin</h2>
+            <p>Panduan lengkap perjalanan wisata rombongan ke Kawah Putih</p>
+          </div>
+        </div>
+        <div class="cardbody">
+          <div class="travel-widget-strip" style="margin-bottom:20px">
+            <div class="travel-strip-item">
+              <small>Hari & Tanggal</small>
+              <b id="publicInfoDate">1 November 2026</b>
+              <span>Jadwal Keberangkatan</span>
+            </div>
+            <div class="travel-strip-divider">➔</div>
+            <div class="travel-strip-item">
+              <small>Destinasi Wisata</small>
+              <b id="publicInfoDestination">Kawah Putih, Bandung</b>
+              <span>Tujuan Rombongan</span>
+            </div>
+            <div class="travel-strip-item">
+              <small>Waktu Kumpul</small>
+              <b id="publicInfoGather">06.00 WIB</b>
+              <span>Tepat Waktu</span>
+            </div>
+            <div class="travel-strip-item">
+              <small>Titik Kumpul Bus</small>
+              <b id="publicInfoMeeting">Balai Warga Kampoeng Waringin</b>
+              <span>Registrasi & Naik Bus</span>
+            </div>
+          </div>
+
+          <p class="status" id="publicInfoDescription" style="font-size:13px; line-height:1.7; color:#334155; margin-bottom:20px">
+            Acara ini adalah gathering privat satu hari khusus untuk rombongan Kampoeng Waringin. Bus disewa secara eksklusif dan tidak melayani tiket umum. Mohon seluruh peserta hadir tepat waktu dan mematuhi arahan panitia rombongan.
+          </p>
+
+          <!-- Checklist Panduan Peserta -->
+          <h3 style="font-size:14.5px; font-weight:850; color:#0f172a; margin:24px 0 10px">Perlengkapan yang Disarankan Dibawa</h3>
+          <div class="checklist-grid">
+            <div class="checklist-card">
+              <div class="checklist-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+              </div>
+              <div>
+                <b>Jaket Tebal / Hangat</b>
+                <p>Suhu di kawasan kawah berkisar 10°C–18°C dengan angin sejuk pegunungan.</p>
+              </div>
+            </div>
+
+            <div class="checklist-card">
+              <div class="checklist-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <b>Masker Penutup Hidung</b>
+                <p>Dianjurkan memakai masker untuk kenyamanan saat aroma belerang kawah tercium.</p>
+              </div>
+            </div>
+
+            <div class="checklist-card">
+              <div class="checklist-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              </div>
+              <div>
+                <b>Obat-obatan Pribadi</b>
+                <p>Bawa obat anti mabuk perjalanan bus dan minyak angin/penghangat tubuh.</p>
+              </div>
+            </div>
+
+            <div class="checklist-card">
+              <div class="checklist-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              </div>
+              <div>
+                <b>Alas Kaki Nyaman & Kamera</b>
+                <p>Gunakan sepatu kets atau sandal gunung dan siapkan kamera/HP untuk foto bersama.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 8: GALERI & BUKU TAMU
+         ====================================================================== -->
+    <div class="public-view-section hidden" id="publicPage-community">
+      <div class="public-back-row">
+        <button type="button" class="btn ghost" data-public-back>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
+      <div class="card" style="max-width:950px; margin:0 auto">
+        <div class="cardhead">
+          <div>
+            <h2>Galeri Kenangan & Buku Tamu</h2>
+            <p>Dokumentasi foto perjalanan dan pesan kesan dari para peserta gathering</p>
+          </div>
+        </div>
+        <div class="cardbody">
+          <!-- Gallery Section -->
+          <h3 style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:12px">Galeri Dokumentasi</h3>
+          <div class="popular-destinations-grid" style="margin-bottom:28px">
+            <article class="popular-card" onclick="openLightbox('img/banner-kawah-putih.jpg')">
+              <div class="popular-card-image" style="height:200px">
+                <img src="img/banner-kawah-putih.jpg" alt="Pemandangan Kawah Putih">
+                <span class="popular-badge badge-top">Pemandangan</span>
+                <div class="popular-card-gradient"></div>
+                <div class="popular-card-overlay">
+                  <h3 style="font-size:14px">Danau Kawah Putih</h3>
+                  <p style="font-size:10px">Keindahan Kawah Vulkanik</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="popular-card" onclick="openLightbox('img/highlight-bus.jpg')">
+              <div class="popular-card-image" style="height:200px">
+                <img src="img/highlight-bus.jpg" alt="Bus Pariwisata HD">
+                <span class="popular-badge badge-popular">Armada</span>
+                <div class="popular-card-gradient"></div>
+                <div class="popular-card-overlay">
+                  <h3 style="font-size:14px">Bus Pariwisata HD</h3>
+                  <p style="font-size:10px">Kapasitas 59 Seat Rombongan</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="popular-card" onclick="openLightbox('img/highlight-gather.jpg')">
+              <div class="popular-card-image" style="height:200px">
+                <img src="img/highlight-gather.jpg" alt="Kebersamaan Rombongan">
+                <span class="popular-badge badge-trending">Momen</span>
+                <div class="popular-card-gradient"></div>
+                <div class="popular-card-overlay">
+                  <h3 style="font-size:14px">Kebersamaan Warga</h3>
+                  <p style="font-size:10px">Ramah Tamah & Doorprize</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="popular-card" onclick="openLightbox('img/highlight-dest.jpg')">
+              <div class="popular-card-image" style="height:200px">
+                <img src="img/highlight-dest.jpg" alt="Pesona Alam Bandung">
+                <span class="popular-badge badge-seller">Pesona Alam</span>
+                <div class="popular-card-gradient"></div>
+                <div class="popular-card-overlay">
+                  <h3 style="font-size:14px">Eksotisme Alam</h3>
+                  <p style="font-size:10px">Bandung, Jawa Barat</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <hr style="border:0; border-top:1px solid #eef3f8; margin:24px 0">
+
+          <!-- Guestbook / Wishes Form -->
+          <div class="twocol">
+            <div>
+              <h3 style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:12px">Kirim Pesan & Kesan</h3>
+              <form id="publicGuestbookForm">
+                <div class="field">
+                  <label for="guestName">Nama Anda *</label>
+                  <input id="guestName" class="input" required placeholder="Nama lengkap atau panggilan">
+                </div>
+                <div class="field">
+                  <label for="guestRating">Penilaian Acara</label>
+                  <select id="guestRating" class="input">
+                    <option value="5">★★★★★ — Luar Biasa & Berkesan</option>
+                    <option value="4">★★★★ — Sangat Menyenangkan</option>
+                    <option value="3">★★★ — Cukup Bagus</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="guestMessage">Pesan / Kesan / Harapan *</label>
+                  <textarea id="guestMessage" class="input" rows="3" required placeholder="Tuliskan ucapan atau kenangan seru Anda…"></textarea>
+                </div>
+                <button class="btn primary" type="submit">
+                  <span>Kirim Ucapan</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+                <p id="guestbookMsg" class="status" style="margin-top:8px"></p>
+              </form>
+            </div>
+
+            <div>
+              <h3 style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:12px">Kontak Panitia & Darurat</h3>
+              <div class="infobox" style="margin-bottom:10px">
+                <b>Ketua Panitia / Tour Leader</b>
+                <div style="font-size:12px; margin-top:3px; color:#475569">Bang Aan Aulia · 0895-3290-43389</div>
+                <div class="emergency-contacts-actions">
+                  <a href="tel:0895329043389" class="btn ghost">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>Telepon</span>
+                  </a>
+                  <a href="https://wa.me/62895329043389" target="_blank" rel="noopener" class="btn primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+              <div class="infobox">
+                <b>Sekretariat Panitia Warga</b>
+                <div style="font-size:12px; margin-top:3px; color:#475569">Posko Warga Kampoeng Waringin · Layanan Gathering 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium Frosted Glass App Footer (Travezia Luxury Style) -->
+    <footer class="app-footer">
+      <div class="footer-top-strip">
+        <div class="footer-top-inner">
+          <div class="footer-badge-item">
+            <span class="footer-badge-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <b>Armada Bus Resmi Pariwisata</b>
+              <small>Eksklusif Rombongan KP Waringin</small>
+            </div>
+          </div>
+          <div class="footer-badge-item">
+            <span class="footer-badge-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <b>Berangkat Tepat Waktu</b>
+              <small>06:00 WIB di Balai Warga KP Waringin</small>
+            </div>
+          </div>
+          <div class="footer-badge-item">
+            <span class="footer-badge-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </span>
+            <div>
+              <b>Reservasi Bebas Biaya Tambahan</b>
+              <small>Pilih Kursi Mandiri & Transparan</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <!-- Col 1: Brand & Bio -->
+        <div class="footer-col footer-col-brand">
+          <div class="footer-brand">
+            <div class="brand-icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M18 24 C11 20 8 28 12 36 C14 40 17 41 18 39 L18 34 C16 34 14 31 15 28 C16 25 18 26 21 27 L21 24 Z" />
+                <path d="M82 24 C89 20 92 28 88 36 C86 40 83 41 82 39 L82 34 C84 34 86 31 85 28 C84 25 82 26 79 27 L79 24 Z" />
+                <path d="M25 14 C25 10 29 8 34 8 L66 8 C71 8 75 10 75 14 L77 74 C77 78 74 80 70 80 L30 80 C26 80 23 78 23 74 Z" />
+                <rect x="36" y="5.5" width="28" height="3.5" rx="1.7" fill="currentColor" opacity="0.85" />
+                <path d="M28 15.5 C28 14 29.5 12.5 33 12.5 L67 12.5 C70.5 12.5 72 14 72 15.5 L72.5 30 L27.5 30 Z" fill="#ffffff" opacity="0.95" />
+                <rect x="26" y="31" width="48" height="4.5" rx="1.5" fill="currentColor" />
+                <rect x="38" y="32.5" width="24" height="1.8" rx="0.9" fill="#e9b85b" />
+                <path d="M27 37 L73 37 L74 55 C74 56.5 73 57.5 71 57.5 L29 57.5 C27 57.5 26 56.5 26 55 Z" fill="#ffffff" opacity="0.95" />
+                <line x1="37" y1="55" x2="48" y2="46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="57" y1="55" x2="68" y2="46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M26 59.5 L33 59.5 L32 65.5 L25 63.5 Z" fill="#e9b85b" />
+                <path d="M74 59.5 L67 59.5 L68 65.5 L75 63.5 Z" fill="#e9b85b" />
+                <circle cx="28.5" cy="62" r="1.4" fill="#ffffff" />
+                <circle cx="71.5" cy="62" r="1.4" fill="#ffffff" />
+                <rect x="36" y="60.5" width="28" height="5.5" rx="2" fill="#ffffff" opacity="0.92" />
+                <line x1="40" y1="63.2" x2="60" y2="63.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                <circle cx="50" cy="63.2" r="2.2" fill="#e9b85b" />
+                <rect x="25.5" y="68.5" width="49" height="8" rx="4" fill="currentColor" />
+                <circle cx="30" cy="72.5" r="1.8" fill="#ffffff" />
+                <circle cx="70" cy="72.5" r="1.8" fill="#ffffff" />
+                <rect x="42" y="70.5" width="16" height="4" rx="1.2" fill="#142944" />
+                <rect x="24" y="80" width="7" height="5" rx="1.5" fill="#1e293b" />
+                <rect x="69" y="80" width="7" height="5" rx="1.5" fill="#1e293b" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <b id="landingFooterName">Family Gathering</b>
+              <small id="landingFooterDestination">Kampoeng Waringin 2026</small>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Sistem Informasi & Reservasi Kursi Bus Wisata Rombongan Family Gathering menuju Kawah Putih, Bandung, Jawa Barat. Menghadirkan kebersamaan hangat dan kenyamanan perjalanan seluruh keluarga.
+          </p>
+          <div class="footer-tags">
+            <span class="footer-pill">🚌 Bus HD 59 Seat</span>
+            <span class="footer-pill">🏔️ Kawah Putih</span>
+            <span class="footer-pill">📅 1 Nov 2026</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Akses Menu Cepat -->
+        <div class="footer-col">
+          <h4>Akses Cepat Acara</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="showPublicPage('home')">Beranda Utama</a></li>
+            <li><a href="javascript:void(0)" onclick="showPublicPage('booking')">Pilih Kursi Bus</a></li>
+            <li><a href="javascript:void(0)" onclick="showPublicPage('find')">Denah Bus & Cari Peserta</a></li>
+            <li><a href="javascript:void(0)" onclick="showPublicPage('attendance')">Absensi Digital QR</a></li>
+            <li><a href="javascript:void(0)" onclick="showPublicPage('rundown')">Susunan Rundown Acara</a></li>
+            <li><a href="javascript:void(0)" onclick="showPublicPage('payment-extra')">Bayar & Tukar Kursi</a></li>
+            <li><a href="javascript:void(0)" onclick="showPublicPage('info')">Panduan Perlengkapan</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Informasi Gathering -->
+        <div class="footer-col">
+          <h4>Informasi Perjalanan</h4>
+          <div class="footer-info-item">
+            <small>Destinasi Wisata</small>
+            <b id="footerDest">Kawah Putih, Bandung</b>
+          </div>
+          <div class="footer-info-item">
+            <small>Hari & Tanggal</small>
+            <b id="footerDate">Minggu, 1 November 2026</b>
+          </div>
+          <div class="footer-info-item">
+            <small>Titik Kumpul Registrasi</small>
+            <b id="footerMeeting">Balai Warga Kampoeng Waringin</b>
+          </div>
+          <div class="footer-info-item">
+            <small>Waktu Berangkat</small>
+            <b id="footerGather">Pukul 06:00 WIB</b>
+          </div>
+        </div>
+
+        <!-- Col 4: Layanan Panitia -->
+        <div class="footer-col">
+          <h4>Hubungi Panitia</h4>
+          <p style="font-size:12px; color:#94a3b8; margin:0 0 12px">
+            Butuh bantuan pendaftaran kursi, konfirmasi transfer, atau pertanyaan teknis?
+          </p>
+          <div class="footer-contact-card">
+            <div>
+              <b>Bang Aan Aulia</b>
+              <small>Ketua Panitia / Tour Leader</small>
+            </div>
+            <a href="https://wa.me/62895329043389" target="_blank" rel="noopener" class="btn primary footer-wa-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp Panitia</span>
+            </a>
+          </div>
+          <div style="margin-top:12px">
+            <a href="admin.html" class="footer-admin-link">
+              <span>Portal Login Admin Panitia ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+          <p id="footerCopy">© 2026 Family Gathering Kampoeng Waringin · Hak Cipta Dilindungi</p>
+          <div class="footer-bottom-links">
+            <span>Bus Pariwisata HD 59 Seat</span>
+            <span>·</span>
+            <span>Kawah Putih, Bandung</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================================================================
+       Floating Hubungi Admin Help Button
+       ====================================================================== -->
+  <button type="button" class="quick-wa" id="quickWhatsAppBtn" aria-label="Hubungi Admin Panitia via WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 100 100" fill="currentColor">
+      <defs>
+        <mask id="floatingCsMask">
+          <rect width="100" height="100" fill="white"/>
+          <path d="M 72 43 C 72 54 66 58 54 58 L 50 58 C 46 58 44 54 44 51 C 44 47 46 44 50 44 L 56 44 C 63 44 67 40 67 36" fill="none" stroke="black" stroke-width="5" stroke-linecap="round"/>
+          <rect x="47" y="47" width="14" height="10" rx="5" fill="black"/>
+          <path d="M 32 55 C 32 66 40 70 50 70 C 60 70 68 66 68 55 Z" fill="black"/>
+        </mask>
+      </defs>
+      <path d="M 28 38 C 28 20 38 9 50 9 C 62 9 72 20 72 38" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+      <rect x="21" y="29" width="9" height="17" rx="4.5"/>
+      <rect x="70" y="29" width="9" height="17" rx="4.5"/>
+      <circle cx="50" cy="35" r="19" mask="url(#floatingCsMask)"/>
+      <path d="M 72 43 C 72 52 66 55 56 55 L 53 55" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <rect x="49" y="52" width="9" height="6" rx="3"/>
+      <path d="M 11 82 C 11 63 25 54 37 52.5 C 41 60 45 63 50 63 C 55 63 59 60 63 52.5 C 75 54 89 63 89 82 Z"/>
+    </svg>
+    <span>Hubungi Admin</span>
+  </button>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto" tabindex="-1">
+    <button type="button" id="closeGalleryLightbox" aria-label="Tutup Pratinjau">×</button>
+    <img id="galleryLightboxImage" alt="Pratinjau Foto Dokumentasi">
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js?v=2.3"></script>
+  <script src="js/icons.js?v=2.3"></script>
+  <script src="js/public.js?v=2.3"></script>
+  <script src="js/bottom-nav.js?v=2.3"></script>
+</body>
+</html>
