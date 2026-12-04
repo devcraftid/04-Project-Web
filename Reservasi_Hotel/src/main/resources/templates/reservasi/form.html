@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | Hotel Grand Pamulang'">Form Reservasi | Hotel Grand Pamulang</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-hotel">
+    <div class="d-flex align-items-center justify-content-between w-100">
+        <a href="/" class="navbar-brand">
+            <div class="hotel-logo-icon">🏨</div>
+            Hotel Grand Pamulang
+        </a>
+        <a th:href="@{/reservasi}" style="color:#94a3b8;text-decoration:none;font-size:0.875rem;">
+            <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar
+        </a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" style="max-width:800px;">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>
+                <i th:classappend="${aksi == 'tambah' ? 'bi-plus-circle' : 'bi-pencil-square'}"
+                   class="bi me-2" style="color:var(--primary)"></i>
+                <span th:text="${aksi == 'tambah' ? 'Tambah Reservasi Baru' : 'Edit Reservasi'}"></span>
+            </h1>
+            <p th:text="${aksi == 'tambah' ? 'Isi formulir di bawah untuk membuat reservasi baru' : 'Perbarui data reservasi'}"></p>
+        </div>
+    </div>
+
+    <!-- Alert Error Bisnis -->
+    <div th:if="${pesanError}" class="alert-hotel alert-error">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span th:text="${pesanError}"></span>
+    </div>
+
+    <!-- ============================================================
+         FORM RESERVASI
+         ============================================================ -->
+    <div class="card-hotel">
+        <div class="card-hotel-header">
+            <h5><i class="bi bi-form me-2"></i>Formulir Reservasi</h5>
+        </div>
+        <div class="card-hotel-body">
+
+            <!-- Form: action berbeda untuk tambah vs edit -->
+            <form th:if="${aksi == 'tambah'}"
+                  th:action="@{/reservasi/tambah}"
+                  th:object="${reservasi}"
+                  method="post"
+                  class="form-hotel"
+                  id="formReservasi">
+
+                <!-- ---- Baris 1: Nama Tamu & Nomor Kamar ---- -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="namaTamu">Nama Tamu <span class="required">*</span></label>
+                            <input type="text" id="namaTamu" th:field="*{namaTamu}"
+                                   th:classappend="${#fields.hasErrors('namaTamu')} ? 'is-invalid'"
+                                   class="form-control"
+                                   placeholder="Masukkan nama lengkap tamu">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('namaTamu')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{namaTamu}"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="nomorKamar">Nomor Kamar <span class="required">*</span></label>
+                            <input type="text" id="nomorKamar" th:field="*{nomorKamar}"
+                                   th:classappend="${#fields.hasErrors('nomorKamar')} ? 'is-invalid'"
+                                   class="form-control"
+                                   placeholder="Contoh: 101, 202, 301">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nomorKamar')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{nomorKamar}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---- Baris 2: Tipe Kamar ---- -->
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="tipeKamar">Tipe Kamar <span class="required">*</span></label>
+                            <select id="tipeKamar" th:field="*{tipeKamar}"
+                                    th:classappend="${#fields.hasErrors('tipeKamar')} ? 'is-invalid'"
+                                    class="form-select"
+                                    onchange="updateHargaInfo(this.value)">
+                                <option value="">-- Pilih Tipe Kamar --</option>
+                                <option value="Standard">🛏️ Standard — Rp 350.000/malam</option>
+                                <option value="Deluxe">🌟 Deluxe — Rp 600.000/malam</option>
+                                <option value="Suite">💎 Suite — Rp 1.200.000/malam</option>
+                                <option value="Presidential">👑 Presidential — Rp 2.500.000/malam</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('tipeKamar')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{tipeKamar}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---- Baris 3: Tanggal Check-In & Check-Out ---- -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="tanggalCheckIn">Tanggal Check-In <span class="required">*</span></label>
+                            <input type="date" id="tanggalCheckIn" th:field="*{tanggalCheckIn}"
+                                   th:classappend="${#fields.hasErrors('tanggalCheckIn')} ? 'is-invalid'"
+                                   class="form-control"
+                                   onchange="hitungMalam()">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('tanggalCheckIn')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{tanggalCheckIn}"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="tanggalCheckOut">Tanggal Check-Out <span class="required">*</span></label>
+                            <input type="date" id="tanggalCheckOut" th:field="*{tanggalCheckOut}"
+                                   th:classappend="${#fields.hasErrors('tanggalCheckOut')} ? 'is-invalid'"
+                                   class="form-control"
+                                   onchange="hitungMalam()">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('tanggalCheckOut')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{tanggalCheckOut}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---- Preview Harga (Real-time) ---- -->
+                <div id="previewHarga" style="display:none;"
+                     class="alert-hotel alert-info mb-3">
+                    <i class="bi bi-calculator"></i>
+                    <span id="teksHarga">Menghitung...</span>
+                </div>
+
+                <!-- ---- Catatan ---- -->
+                <div class="form-group">
+                    <label for="catatan">Catatan Tambahan</label>
+                    <textarea id="catatan" th:field="*{catatan}"
+                              class="form-control"
+                              placeholder="Permintaan khusus, kebutuhan tambahan, dll. (opsional)"></textarea>
+                </div>
+
+                <!-- ---- Tombol Aksi ---- -->
+                <div class="d-flex gap-2 justify-content-end mt-2">
+                    <a th:href="@{/reservasi}" class="btn-hotel btn-secondary-hotel">
+                        <i class="bi bi-x-lg"></i> Batal
+                    </a>
+                    <button type="submit" class="btn-hotel btn-primary-hotel" id="btnSimpan">
+                        <i class="bi bi-save"></i> Simpan Reservasi
+                    </button>
+                </div>
+            </form>
+
+            <!-- ======================================================
+                 FORM EDIT (action berbeda dari form tambah)
+                 ====================================================== -->
+            <form th:if="${aksi == 'edit'}"
+                  th:action="@{/reservasi/edit/{id}(id=${reservasi.id})}"
+                  th:object="${reservasi}"
+                  method="post"
+                  class="form-hotel"
+                  id="formEdit">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="namaTamuEdit">Nama Tamu <span class="required">*</span></label>
+                            <input type="text" id="namaTamuEdit" th:field="*{namaTamu}"
+                                   th:classappend="${#fields.hasErrors('namaTamu')} ? 'is-invalid'"
+                                   class="form-control">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('namaTamu')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{namaTamu}"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="nomorKamarEdit">Nomor Kamar <span class="required">*</span></label>
+                            <input type="text" id="nomorKamarEdit" th:field="*{nomorKamar}"
+                                   th:classappend="${#fields.hasErrors('nomorKamar')} ? 'is-invalid'"
+                                   class="form-control">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nomorKamar')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{nomorKamar}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="tipeKamarEdit">Tipe Kamar <span class="required">*</span></label>
+                            <select id="tipeKamarEdit" th:field="*{tipeKamar}"
+                                    th:classappend="${#fields.hasErrors('tipeKamar')} ? 'is-invalid'"
+                                    class="form-select">
+                                <option value="">-- Pilih Tipe Kamar --</option>
+                                <option value="Standard">🛏️ Standard — Rp 350.000/malam</option>
+                                <option value="Deluxe">🌟 Deluxe — Rp 600.000/malam</option>
+                                <option value="Suite">💎 Suite — Rp 1.200.000/malam</option>
+                                <option value="Presidential">👑 Presidential — Rp 2.500.000/malam</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('tipeKamar')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{tipeKamar}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="checkInEdit">Tanggal Check-In <span class="required">*</span></label>
+                            <input type="date" id="checkInEdit" th:field="*{tanggalCheckIn}"
+                                   th:classappend="${#fields.hasErrors('tanggalCheckIn')} ? 'is-invalid'"
+                                   class="form-control">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('tanggalCheckIn')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{tanggalCheckIn}"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="checkOutEdit">Tanggal Check-Out <span class="required">*</span></label>
+                            <input type="date" id="checkOutEdit" th:field="*{tanggalCheckOut}"
+                                   th:classappend="${#fields.hasErrors('tanggalCheckOut')} ? 'is-invalid'"
+                                   class="form-control">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('tanggalCheckOut')}">
+                                <i class="bi bi-exclamation-circle"></i>
+                                <span th:errors="*{tanggalCheckOut}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="catatanEdit">Catatan Tambahan</label>
+                    <textarea id="catatanEdit" th:field="*{catatan}" class="form-control"></textarea>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end mt-2">
+                    <a th:href="@{/reservasi}" class="btn-hotel btn-secondary-hotel">
+                        <i class="bi bi-x-lg"></i> Batal
+                    </a>
+                    <button type="submit" class="btn-hotel btn-warning-hotel">
+                        <i class="bi bi-pencil-square"></i> Perbarui Reservasi
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer-hotel">
+    <p>© 2025 Hotel Grand Pamulang — UAS Pemrograman II 2025/2026</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Set tanggal minimum check-in = hari ini
+    const today = new Date().toISOString().split('T')[0];
+    const inputCheckIn = document.getElementById('tanggalCheckIn');
+    if (inputCheckIn) inputCheckIn.min = today;
+
+    // Harga per malam per tipe kamar
+    const hargaMap = {
+        'Standard': 350000,
+        'Deluxe': 600000,
+        'Suite': 1200000,
+        'Presidential': 2500000
+    };
+
+    // Hitung malam & tampilkan preview harga
+    function hitungMalam() {
+        const checkIn  = document.getElementById('tanggalCheckIn');
+        const checkOut = document.getElementById('tanggalCheckOut');
+        const tipeKamar = document.getElementById('tipeKamar');
+        const preview   = document.getElementById('previewHarga');
+        const teksHarga = document.getElementById('teksHarga');
+
+        if (!checkIn || !checkOut || !tipeKamar || !preview) return;
+
+        if (checkIn.value && checkOut.value) {
+            // Update min checkout
+            checkOut.min = checkIn.value;
+
+            const d1 = new Date(checkIn.value);
+            const d2 = new Date(checkOut.value);
+            const malam = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+
+            if (malam > 0) {
+                const harga = (hargaMap[tipeKamar.value] || 0) * malam;
+                const hargaFmt = harga.toLocaleString('id-ID');
+                preview.style.display = 'flex';
+                teksHarga.textContent =
+                    `${malam} malam × Rp ${(hargaMap[tipeKamar.value] || 0).toLocaleString('id-ID')} = Rp ${hargaFmt}`;
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+    }
+
+    function updateHargaInfo(tipe) {
+        hitungMalam();
+    }
+</script>
+</body>
+</html>

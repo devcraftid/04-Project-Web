@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistem Reservasi Hotel - Kelola pemesanan kamar hotel dengan mudah">
+    <title th:text="${pageTitle} + ' | Hotel Grand Pamulang'">Daftar Reservasi | Hotel Grand Pamulang</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+     ================================================================ -->
+<nav class="navbar-hotel">
+    <div class="d-flex align-items-center justify-content-between w-100">
+        <a href="/" class="navbar-brand">
+            <div class="hotel-logo-icon">🏨</div>
+            Hotel Grand Pamulang
+        </a>
+        <div class="d-flex align-items-center gap-3">
+            <span class="text-secondary" style="font-size:0.8rem;">
+                <i class="bi bi-calendar3"></i>
+                <span id="currentDate"></span>
+            </span>
+        </div>
+    </div>
+</nav>
+
+<!-- ================================================================
+     MAIN CONTENT
+     ================================================================ -->
+<div class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1><i class="bi bi-journal-text me-2" style="color:var(--primary)"></i>Daftar Reservasi</h1>
+            <p>Kelola semua pemesanan kamar hotel</p>
+        </div>
+        <a th:href="@{/reservasi/tambah}" class="btn-hotel btn-primary-hotel">
+            <i class="bi bi-plus-lg"></i> Tambah Reservasi
+        </a>
+    </div>
+
+    <!-- Alert Sukses -->
+    <div th:if="${pesanSukses}" class="alert-hotel alert-success">
+        <i class="bi bi-check-circle-fill"></i>
+        <span th:text="${pesanSukses}"></span>
+    </div>
+
+    <!-- Alert Error -->
+    <div th:if="${pesanError}" class="alert-hotel alert-error">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span th:text="${pesanError}"></span>
+    </div>
+
+    <!-- ============================================================
+         STATISTIK DASHBOARD (CSS Grid)
+         ============================================================ -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-clipboard-check"></i></div>
+            <div class="stat-info">
+                <h3 th:text="${totalReservasi}">0</h3>
+                <p>Total Reservasi</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-person-check"></i></div>
+            <div class="stat-info">
+                <h3 th:text="${totalAktif}">0</h3>
+                <p>Reservasi Aktif</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon amber"><i class="bi bi-house-door"></i></div>
+            <div class="stat-info">
+                <h3 th:text="${totalHariIni}">0</h3>
+                <p>Tamu Menginap Hari Ini</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         TABEL RESERVASI
+         ============================================================ -->
+    <div class="card-hotel">
+        <!-- Header Tabel + Search -->
+        <div class="card-hotel-header">
+            <h5><i class="bi bi-table me-2"></i>Data Reservasi</h5>
+            <!-- Form pencarian -->
+            <form th:action="@{/reservasi}" method="get" class="search-bar">
+                <input type="text" name="cari" id="inputCari"
+                       class="search-input"
+                       placeholder="Cari nama tamu..."
+                       th:value="${cari}">
+                <select name="tipeKamar" id="selectTipeKamar" class="search-input" style="min-width:150px;">
+                    <option value="">Semua Tipe</option>
+                    <option value="Standard"      th:selected="${tipeKamarFilter == 'Standard'}">Standard</option>
+                    <option value="Deluxe"        th:selected="${tipeKamarFilter == 'Deluxe'}">Deluxe</option>
+                    <option value="Suite"         th:selected="${tipeKamarFilter == 'Suite'}">Suite</option>
+                    <option value="Presidential"  th:selected="${tipeKamarFilter == 'Presidential'}">Presidential</option>
+                </select>
+                <button type="submit" class="btn-hotel btn-primary-hotel">
+                    <i class="bi bi-search"></i> Cari
+                </button>
+                <a th:href="@{/reservasi}" class="btn-hotel btn-secondary-hotel">
+                    <i class="bi bi-x-lg"></i> Reset
+                </a>
+            </form>
+        </div>
+
+        <!-- Tabel -->
+        <div style="overflow-x:auto;">
+            <table class="table-hotel" id="tabelReservasi">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nama Tamu</th>
+                        <th>No. Kamar</th>
+                        <th>Tipe Kamar</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Malam</th>
+                        <th>Total Harga</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data Reservasi -->
+                    <tr th:each="r, stat : ${daftarReservasi}" th:if="${!daftarReservasi.empty}">
+                        <td th:text="${stat.index + 1}" style="color:var(--text-muted)"></td>
+                        <td>
+                            <div style="font-weight:600;" th:text="${r.namaTamu}"></div>
+                            <div style="font-size:0.75rem;color:var(--text-muted)">ID: #<span th:text="${r.id}"></span></div>
+                        </td>
+                        <td>
+                            <span style="font-weight:600;" th:text="${r.nomorKamar}"></span>
+                        </td>
+                        <td>
+                            <span th:class="${'badge-kamar badge-' + #strings.toLowerCase(r.tipeKamar)}"
+                                  th:text="${r.tipeKamar}"></span>
+                        </td>
+                        <td th:text="${#temporals.format(r.tanggalCheckIn, 'dd MMM yyyy')}"></td>
+                        <td th:text="${#temporals.format(r.tanggalCheckOut, 'dd MMM yyyy')}"></td>
+                        <td>
+                            <span th:text="${r.jumlahMalam}"></span> malam
+                        </td>
+                        <td>
+                            <strong th:text="'Rp ' + ${#numbers.formatInteger(r.hargaTotal, 1, 'POINT')}"></strong>
+                        </td>
+                        <td>
+                            <span th:classappend="${r.status == 'AKTIF' ? 'badge-aktif' : (r.status == 'CHECK-OUT' ? 'badge-checkout' : 'badge-dibatalkan')}"
+                                  class="badge-status">
+                                <i th:classappend="${r.status == 'AKTIF' ? 'bi-circle-fill' : (r.status == 'CHECK-OUT' ? 'bi-box-arrow-right' : 'bi-x-circle')}"
+                                   class="bi" style="font-size:0.6rem"></i>
+                                <span th:text="${r.status}"></span>
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <!-- Tombol Detail -->
+                                <a th:href="@{/reservasi/{id}(id=${r.id})}"
+                                   class="btn-icon btn-icon-view"
+                                   title="Detail">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <!-- Tombol Edit -->
+                                <a th:href="@{/reservasi/edit/{id}(id=${r.id})}"
+                                   class="btn-icon btn-icon-edit"
+                                   title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <!-- Tombol Checkout (hanya jika AKTIF) -->
+                                <form th:if="${r.status == 'AKTIF'}"
+                                      th:action="@{/reservasi/checkout/{id}(id=${r.id})}"
+                                      method="post" style="display:inline;">
+                                    <button type="submit" class="btn-icon"
+                                            style="background:#cffafe;color:#0891b2;"
+                                            title="Check-Out"
+                                            onclick="return confirm('Check-out tamu ini?')">
+                                        <i class="bi bi-box-arrow-right"></i>
+                                    </button>
+                                </form>
+                                <!-- Tombol Hapus -->
+                                <form th:action="@{/reservasi/hapus/{id}(id=${r.id})}"
+                                      method="post" style="display:inline;">
+                                    <button type="submit" class="btn-icon btn-icon-delete"
+                                            title="Hapus"
+                                            onclick="return confirm('Yakin ingin menghapus reservasi ini?')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Empty State -->
+                    <tr th:if="${daftarReservasi.empty}">
+                        <td colspan="10">
+                            <div class="empty-state">
+                                <div class="empty-icon">🏨</div>
+                                <h3>Belum ada data reservasi</h3>
+                                <p style="margin-top:0.5rem;">
+                                    <a th:href="@{/reservasi/tambah}" class="btn-hotel btn-primary-hotel mt-3">
+                                        <i class="bi bi-plus-lg"></i> Buat Reservasi Pertama
+                                    </a>
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer-hotel">
+    <p>© 2025 Hotel Grand Pamulang &mdash; Aplikasi Reservasi Hotel | UAS Pemrograman II 2025/2026</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Tampilkan tanggal sekarang
+    const now = new Date();
+    document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    // Auto dismiss alert setelah 5 detik
+    setTimeout(() => {
+        document.querySelectorAll('.alert-hotel').forEach(el => {
+            el.style.transition = 'opacity 0.5s';
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 500);
+        });
+    }, 5000);
+</script>
+</body>
+</html>
